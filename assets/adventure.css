@@ -1,0 +1,71 @@
+@font-face {
+  font-family: Ink;
+  src: url(ink.woff) format("woff");
+  font-display: swap;
+}
+body {
+  margin: 0;
+  color: white;
+  background: #071e38;
+  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(transparent 82%, #02132db3),
+    radial-gradient(ellipse 39% 42% at 19% 53%, #041a37b8, transparent),
+    url(hill.webp) 65% 44% / cover no-repeat;
+}
+main {
+  margin: 6vh 0 0 6vw;
+  width: min(34vw, 42rem);
+  text-align: center;
+  text-shadow: 0 2px 5px #031633;
+  container-type: inline-size;
+}
+h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 3%;
+  filter: drop-shadow(0 2px 6px #02133066);
+}
+h1 img:first-child { width: 30%; }
+h1 img:last-child { width: 54%; }
+p { font: max(16px, 6.85cqw)/1.35 Ink, cursive; margin: 4cqw 0; }
+small { font: max(14px, 4.7cqw)/1.4 Ink, sans-serif; letter-spacing: .72em; padding-left: .72em; }
+footer {
+  position: absolute;
+  inset: auto max(3vw, env(safe-area-inset-right)) max(2vh, env(safe-area-inset-bottom)) max(2vw, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(13px, 1.2vw, 18px);
+  text-shadow: 0 1px 4px #031633;
+}
+a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+a:hover, a:focus-visible { background: #ffffff35; }
+a img { width: clamp(26px, 2.5vw, 36px); filter: invert(1); }
+@media (max-aspect-ratio: 6/5) {
+  body::before {
+    background: linear-gradient(transparent 51%, #021732d9 77%, #06173599),
+      url(hill-tall.webp) center 43% / cover no-repeat;
+  }
+  main { width: min(91vw, 46vh, 32rem); margin: 55svh auto 0; }
+  h1 { justify-content: center; }
+  h1 img:first-child { width: 24%; }
+  h1 img:last-child { width: 43%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome { animation: arrive .46s ease-out; }
+  @keyframes arrive { from { opacity: .35; transform: translateY(7px); } }
+}
