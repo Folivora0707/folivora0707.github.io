@@ -22,6 +22,8 @@ const css = (await check('assets/adventure.css')).toString()
 assert(css.includes('prefers-reduced-motion'))
 let shared = Buffer.byteLength(html + css)
 const backgrounds = []
+assert(html.includes('rel="icon" href="assets/favicon.svg"'))
+shared += (await check("favicon.ico")).length
 const sources = new Set([...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map(m => m[1]))
 sources.delete('assets/adventure.css')
 for (const [, file] of css.matchAll(/url\(([^)]+)\)/g)) sources.add('assets/' + file)
