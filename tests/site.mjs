@@ -34,7 +34,19 @@ for (const [i, size] of [48, 32, 16].entries()) {
   const entry = 6 + 16 * i
   assert.equal(ico[entry], size)
   assert.equal(ico[entry + 1], size)
-  assert(ico.readUInt32LE(entry + 12) + ico.readUInt32LE(entry + 8) <= ico.length)
+  const offset = ico.readUInt32LE(entry + 12)
+  assert(offset + ico.readUInt32LE(entry + 8) <= ico.length)
+  // The generator exports bottom-up 32-bit DIBs. Sample actual transparency
+  // so a white fill masquerading as a cutout on light toolbars fails CI.
+  assert.equal(ico.readUInt32LE(offset), 40)
+  assert.equal(ico.readUInt16LE(offset + 14), 32)
+  function alpha(x, y) {
+    const row = size - 1 - Math.floor(y * size)
+    return ico[offset + 40 + 4 * (row * size + Math.floor(x * size)) + 3]
+  }
+  assert(alpha(0.5, 0.1) > 240, '圆底应为实色')
+  assert(alpha(0.5, 0.35) < 15, '手柄内部应透明')
+  assert(alpha(0.3, 0.45) > 128 && alpha(0.5, 0.55) > 128, '保留表情')
 }
 shared += ico.length
 const sources = new Set([...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map(m => m[1]))
@@ -57,8 +69,6 @@ const icon = await readFile('assets/favicon.svg', 'utf8')
 assert.equal(createHash('sha256').update(pad).digest('hex'), '6d3a039955bfe8834bccca430106eddbe459f618d3b5810e1e19a3e5fb4e1ec4',
   '手柄母版已锁定，修改造型需要用户明确确认')
 assert(html.includes('src="assets/pad.svg"'))
-// At bookmark size the controller must use the full width of the square canvas.
-assert.doesNotMatch(icon, /<circle\b/)
-assert.equal((icon.match(/<svg\b/g) ?? []).length, 2, '避免给手柄嵌套缩小的底板')
-assert(icon.includes(pad.toString().trim()),
-  '请用 node scripts/icons.mjs 从手柄母版生成图标')
+assert.match(icon, /<circle\b[^>]*mask="url\(#cutout\)"/)
+assert(icon.match(/<mask id="cutout"[^>]*>([\s\S]*?)<\/mask>/)?.[1].includes(pad.toString().trim()),
+  '请用 node scripts/icons.mjs 从手柄母版生成镂空图标')
