@@ -4,4 +4,6 @@ Foli 无尾点和职业副标题。白色慵懒手柄可独立使用，倾斜字
 
 背景由图像生成工具按确认稿重新绘制，角色另行设计。字标与手柄为手绘 SVG。GitHub 标识取自 Simple Icons。手写字使用 Google Fonts 的 Long Cang 子集，授权见 assets/OFL.txt。改字时重新生成子集。歌词由用户提供，未独立确认授权。
 
-书签使用独立的深蓝底白线手柄 assets/favicon.svg，保持 16px 下的轮廓清晰。同步更新根目录 favicon.ico 的 16、32、48 像素版本。首页组合标识继续使用 pad.svg。
+主城招牌选 C 日系游戏艺术字，轻微倾斜、粗笔画、四角星点缀，副标题用易读的常规字。此为 v0.1 设计决定。
+
+手柄以主城街道左上角造型为准。顶部微凹、闭眼、ω 形嘴、平直下缘和两侧握把固定。书签使用珊瑚红圆底，修改 scripts/icons.mjs 的底色后在仓库根目录用 Node、Inkscape 和 ImageMagick 运行 node scripts/icons.mjs，生成 SVG 和多尺寸 ICO。同步更新图标缓存版本。
