@@ -3,30 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071e38">
-  <title>Foli · 敬请期待</title>
+  <meta name="theme-color" content="#14243c">
+  <title>Foli · 初见</title>
+  <meta name="description" content="Foli 的个人创作空间，在冒险者公会浏览作品，到魔法工坊探索实验，或在图书馆阅读开发日志。">
   <link rel="icon" href="favicon.ico?v=4" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="assets/adventure.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/adventure.css?v=010">
+  <link rel="stylesheet" href="assets/minimal.css">
 </head>
 <body>
-  <main>
-    <h1><img src="assets/pad.svg" alt=""><img src="assets/foli.svg" alt="Foli"></h1>
-    <p>唯此间江湖年少　偏爱纵横天下</p>
-    <small>敬请期待</small>
+  <main id="world" tabindex="-1">
+    <noscript>Foli · 请开启 JavaScript 探索城镇，或访问 <a href="https://github.com/Folivora0707">GitHub</a></noscript>
   </main>
-  <footer>
-    <a href="https://github.com/Folivora0707" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 GitHub 主页"><img src="assets/github.svg" alt=""></a>
-    <span>v0.0.1</span>
-  </footer>
-  <script>
-    try {
-      if (!localStorage.getItem('foli:visited') && navigator.hardwareConcurrency > 4 &&
-          (navigator.deviceMemory ?? 8) > 2 && !navigator.connection?.saveData) {
-        document.querySelector('h1').classList.add('welcome')
-      }
-      localStorage.setItem('foli:visited', '1')
-    } catch { /* 禁用存储时直接展示 */ }
-  </script>
+  <nav id="controls" aria-label="快捷操作">
+    <button id="menu" class="round" aria-label="打开快捷菜单" aria-haspopup="dialog" title="快捷菜单">
+      <img src="assets/pad.svg" alt="">
+    </button>
+    <a class="round" id="back" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
+  </nav>
+  <template id="brand">
+    <div class="brand"><img src="assets/pad.svg" alt=""><img src="assets/foli.svg" alt="Foli"></div>
+    <p class="lyric">唯此间江湖年少　偏爱纵横天下</p>
+  </template>
+  <dialog id="book" aria-labelledby="heading"></dialog>
+  <div id="message" role="status"></div>
+  <button id="restore" hidden>恢复界面</button>
+  <script type="module" src="src/app.js"></script>
 </body>
 </html>
