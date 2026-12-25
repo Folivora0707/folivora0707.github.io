@@ -57,5 +57,8 @@ const icon = await readFile('assets/favicon.svg', 'utf8')
 assert.equal(createHash('sha256').update(pad).digest('hex'), '6d3a039955bfe8834bccca430106eddbe459f618d3b5810e1e19a3e5fb4e1ec4',
   '手柄母版已锁定，修改造型需要用户明确确认')
 assert(html.includes('src="assets/pad.svg"'))
+// At bookmark size the controller must use the full width of the square canvas.
+assert.doesNotMatch(icon, /<circle\b/)
+assert.equal((icon.match(/<svg\b/g) ?? []).length, 2, '避免给手柄嵌套缩小的底板')
 assert(icon.includes(pad.toString().trim()),
   '请用 node scripts/icons.mjs 从手柄母版生成图标')
